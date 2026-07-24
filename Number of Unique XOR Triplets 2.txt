@@ -1,0 +1,10 @@
+class Solution:
+    def uniqueXorTriplets(self, nums: List[int]) -> int:
+        cur = {0}
+        for _ in range(3):
+            nxt = set()
+            for x in cur:
+                for num in nums:
+                    nxt.add(x ^ num)
+            cur = nxt
+        return len(cur)
